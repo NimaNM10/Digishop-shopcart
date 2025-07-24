@@ -1,0 +1,19 @@
+.bg-infoo {
+    background-color: #00ACC1;
+}
+
+bg-dark{
+    background-color: #2b2e3d;
+}
+
+.contain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40rem;
+}
+
+.size {
+    width: 400px;
+    padding: 30px;
+}

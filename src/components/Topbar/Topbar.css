@@ -1,0 +1,11 @@
+.header {
+ display: flex;
+ flex-direction:row ;
+ align-content: space-between;
+ justify-content: space-between;
+ background-color: black;
+}
+
+#headerTr a{
+ margin-left: 10px;
+}
