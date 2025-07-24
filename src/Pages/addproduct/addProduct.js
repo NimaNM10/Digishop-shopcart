@@ -35,7 +35,6 @@ export default function AddProductContainer() {
       colors: "",
     });
   };
-
   const handleInputChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));

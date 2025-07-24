@@ -15,7 +15,7 @@ let routes = [
   { path: "/userlist", element: <UserList /> },
   { path: "/newuser", element: <Home /> },
   { path: "/discounts", element: <Home /> },
-  { path: "/product/*", element: <Product /> },
+  { path: "/product/*", element: <Home /> },
 ];
 
 export default routes;
