@@ -21,6 +21,7 @@ export default function AddProductView({
   onInputChange,
   onClearForm,
   headerTr,
+  addLayout = true, // Default to true if not provided
 }) {
   if (isLoading) {
     return (
@@ -29,35 +30,42 @@ export default function AddProductView({
       </div>
     );
   }
-
   return (
     <div className="homeCardCon">
-      <p className="fs-6 text-end">افزودن محصول جدید</p>
-      <div className="card p-3">
-        {Object.entries(formData).map(([key, value]) => (
-          <input
-            key={key}
-            type="text"
-            name={key}
-            placeholder={persianPlaceholders[key]}
-            className="form-control p-0 px-2 fs-6 inputProduct"
-            value={value}
-            onChange={onInputChange}
-          />
-        ))}
-        {/* Pass onClearForm as a prop to ApiAdding */}
-        <ApiAdding {...formData} onSuccess={onClearForm} />
-      </div>
-      <br />
-      {/* Render ProTable only if apiData is valid */}
-      {apiData && apiData.length > 0 && (
-        <ProTable
-          td={headerTr}
-          // td={["کاربر", "اسم محصول", "کامنت", "تاریخ", "ساعت", " "]}
-          td1={["ویرایش", "حذف", "جزییات"]}
-          pro={apiData}
-        />
+      {addLayout && (
+        <>
+          <p className="fs-6 text-end">افزودن محصول جدید</p>
+          <div className="card p-3">
+            {Object.entries(formData).map(([key, value]) => (
+              <input
+                key={key}
+                type="text"
+                name={key}
+                placeholder={persianPlaceholders[key]}
+                className="form-control p-0 px-2 fs-6 inputProduct"
+                value={value}
+                onChange={onInputChange}
+              />
+            ))}
+            {/* Pass onClearForm as a prop to ApiAdding */}
+            <ApiAdding {...formData} onSuccess={onClearForm} />
+          </div>
+        </>
       )}
+
+      {/* Only show the break and ProTable when addLayout is false */}
+
+      <>
+        <br />
+        {/* Render ProTable only if apiData is valid */}
+        {apiData && apiData.length > 0 && (
+          <ProTable
+            td={headerTr}
+            td1={["ویرایش", "حذف", "جزییات"]}
+            pro={apiData}
+          />
+        )}
+      </>
     </div>
   );
 }

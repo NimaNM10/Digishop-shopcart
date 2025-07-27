@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import useApiHandler from "../NewUser/NewUser";
 import { ModalContext } from "../../context/modalContext";
 import AddProductView from "../../components/AddProductView";
-// import Product from "../../components/Product";
+import Product from "../../components/Product";
 
 export default function AddProductContainer() {
   const { updatedData } = useContext(ModalContext);

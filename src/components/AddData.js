@@ -1,11 +1,11 @@
 import { useEffect, useState, useContext } from "react";
-import { createClient } from "@supabase/supabase-js";
 import { ModalContext } from "../context/modalContext";
 import useApiHandler from "../Pages/NewUser/NewUser";
+import { supabase } from "../utils/supabaseClient"; // adjust the path as needed
 
 function ApiAdding(props) {
   const { handleUpdate, setUpdatedData } = useContext(ModalContext);
-  const { getInstruments } = useApiHandler('products');
+  const { getInstruments } = useApiHandler("products");
 
   const {
     name,
@@ -19,14 +19,10 @@ function ApiAdding(props) {
     onSuccess, // onSuccess callback from AddProduct
   } = props;
 
-  const supabaseUrl = "https://htnfopsjnefqgwhezevb.supabase.co";
-  const supabaseKey =
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh0bmZvcHNqbmVmcWd3aGV6ZXZiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDE3MjUwMTYsImV4cCI6MjA1NzMwMTAxNn0.VD_xjC15sapvIroHuxKcA-VtPERwDGekZiKkKeHj14o";
-  const supabase = createClient(supabaseUrl, supabaseKey);
+  const { supabaseUrl, supabaseKey } = supabase;
 
   async function putInstruments() {
     console.log("ApiInserting");
-    console.log(props);
 
     const { data, error } = await supabase
       .from("products")

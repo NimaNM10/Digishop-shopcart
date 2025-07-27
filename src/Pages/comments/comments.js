@@ -48,6 +48,7 @@ export default function AddProductContainer() {
       onInputChange={handleInputChange}
       onClearForm={clearFormData}
       headerTr={["کاربر", "اسم محصول", "کامنت", "تاریخ", "ساعت", " "]}
+      addLayout={false}
     />
   );
 }

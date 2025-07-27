@@ -7,16 +7,10 @@ const AcceptModal = (props) => {
   const { isModalOpen, closeModal, handleConfirm, modalContent } =
     useContext(ModalContext);
 
-  console.log(props);
-  console.log(props.id);
-
   const clickHandler = (value) => {
     console.log("yes clicked");
-    console.log(props);
-    console.log(modalContent);
-    console.log(modalContent[0]);
 
-    ApiDeleting(modalContent[0] , modalContent[0].comment);
+    ApiDeleting(modalContent[0], modalContent[0].comment);
     handleConfirm();
     closeModal;
   };
