@@ -145,12 +145,12 @@ export default function ProTable({ pro: pros = [], td = [] }) {
         )}
 
         {/* Update buttons with dynamic props */}
-        <AnotherUpdate
+        {/* <AnotherUpdate
           msg="ویرایش"
           td2={[value]}
           id={value.id}
           dataType={dataType}
-        />
+        /> */}
 
         {/* Comment-specific actions */}
         {value.comment && (

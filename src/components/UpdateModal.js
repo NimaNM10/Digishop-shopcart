@@ -7,6 +7,7 @@ const UpdateModal = (props) => {
   const { isUpdateModalOpen, closeDetailsModal, updateContent } =
     useContext(ModalContext);
   console.log("UpdateModal props:", props);
+  console.log("updateContent:", updateContent);
 
   // Use a single state object for all input fields
   const [formData, setFormData] = useState({

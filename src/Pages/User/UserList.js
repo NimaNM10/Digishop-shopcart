@@ -47,6 +47,7 @@ export default function UserList() {
       formData={formData}
       onInputChange={handleInputChange}
       onClearForm={clearFormData}
+      addLayout={false}
       headerTr={["نام و نام خانوادگی", "یوزرنیم", "رمزعبور", "شماره تماس", "ایمیل" , '']}
     />
   );
