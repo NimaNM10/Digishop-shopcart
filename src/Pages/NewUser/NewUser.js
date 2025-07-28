@@ -8,7 +8,7 @@ function useApiHandler(tableName) {
   const [apiData, setApiData] = useState([]);
   const [isLoading, setIsLoading] = useState(true); // Track loading state
   // console.log("tableName");
-  // console.log(tableName);
+  console.log(tableName);
 
   useEffect(() => {
     getInstruments();
@@ -16,7 +16,7 @@ function useApiHandler(tableName) {
 
   async function getInstruments() {
     try {
-      const { data: products, error } = await supabase
+      const { data: items, error } = await supabase
         .from(tableName)
         .select("*")
         .order("id", { ascending: true });
@@ -24,8 +24,8 @@ function useApiHandler(tableName) {
       if (error) {
         console.error("Error fetching data:", error);
       } else {
-        console.log("Data fetched successfully:", products);
-        setApiData(products); // Update apiData
+        console.log("Data fetched successfully:", items);
+        setApiData(items); // Update apiData
       }
     } catch (error) {
       console.error("Error in getInstruments:", error);

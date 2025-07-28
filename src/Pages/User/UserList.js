@@ -5,7 +5,7 @@ import AddProductView from "../../components/AddProductView";
 
 export default function UserList() {
   const { updatedData } = useContext(ModalContext);
-  const { apiData, isLoading, getInstruments } = useApiHandler("userlist");
+  const { apiData, isLoading, getInstruments } = useApiHandler("users");
 
   const [formData, setFormData] = useState({
     name: "",

@@ -8,6 +8,7 @@ import UpdateModal from "../UpdateModal";
 import { supabase } from "../../utils/supabaseClient";
 
 const { supabaseUrl, supabaseKey } = supabase;
+
 export default function ProTable({ pro: pros = [], td = [] }) {
   const [commentProducts, setCommentProducts] = useState({});
 
@@ -44,13 +45,13 @@ export default function ProTable({ pro: pros = [], td = [] }) {
 
   // Helper function to render cell content
   const renderCell = (value) => {
-    if (value.username) {
+    if (value.first_name) {
       return (
         <>
-          <td>{value.fullname}</td>
-          <td>{value.username}</td>
+          <td>{value.first_name}</td>
+          <td>{value.last_name}</td>
           <td>{value.password}</td>
-          <td>{value.phone_number}</td>
+          <td>{value.phone}</td>
           <td>{value.email}</td>
         </>
       );
@@ -97,47 +98,77 @@ export default function ProTable({ pro: pros = [], td = [] }) {
     );
   };
 
-  // ... rest of your component remains the same ...
+  // Helper function to render actions with conditional UpdateModal
+  const renderActions = (value) => {
+    // Determine the data type
+    const dataType = value.comment
+      ? "comments"
+      : value.last_name
+      ? "users"
+      : value.img
+      ? "products"
+      : null;
 
-  // Helper function to render actions
-  const renderActions = (value, index) => {
-    console.log("value");
-    console.log(value.username);
-    console.log(index.username);
     return (
       <td className="d-flex flex-row justify-content-between mx-2">
         <AcceptModal />
         <DetailsModal />
-        <UpdateModal id={value.id} />
 
-        {value.img && (
+        {/* Conditional UpdateModal with dynamic props */}
+        {dataType && (
+          <UpdateModal
+            id={value.id}
+            dataType={dataType}
+            data={value}
+            action={dataType === "comments" ? "reply" : "update"}
+          />
+        )}
+
+        {/* Existing AnotherDetails components */}
+        {(value.img || value.username) && (
           <AnotherDetails
             msg="جزییات"
             td1={["اسم", "دسته بندی", "موجودی"]}
             td2={[value]}
           />
+        )}
+
+        {/* Delete buttons based on data type */}
+        {value.img && (
+          <AnotherComponent msg="حذف" id={value.id} comment="products" />
+        )}
+        {value.comment && (
+          <AnotherComponent msg="حذف" id={value.id} comment="comments" />
         )}
         {value.username && (
-          <AnotherDetails
-            msg="جزییات"
-            td1={["اسم", "دسته بندی", "موجودی"]}
-            td2={[value]}
-          />
+          <AnotherComponent msg="حذف" id={value.id} comment="userlist" />
         )}
-        {value.img ? (
-          <AnotherComponent msg="حذف" id={value.id} comment={"products"} />
-        ) : null}
-        {value.comment ? (
-          <AnotherComponent msg="حذف" id={value.id} comment={"comments"} />
-        ) : null}
-        {value.username ? (
-          <AnotherComponent msg="حذف" id={value.id} comment={"userlist"} />
-        ) : null}
-        <AnotherUpdate msg="ویرایش" td2={[value]} id={value.id} />
+
+        {/* Update buttons with dynamic props */}
+        <AnotherUpdate
+          msg="ویرایش"
+          td2={[value]}
+          id={value.id}
+          dataType={dataType}
+        />
+
+        {/* Comment-specific actions */}
         {value.comment && (
           <>
-            <AnotherUpdate msg="پاسخ" td2={[value]} id={value.id} />
-            <AnotherUpdate msg="تایید" td2={[value]} id={value.id} />
+            <AnotherUpdate
+              msg="پاسخ"
+              td2={[value]}
+              id={value.id}
+              dataType={dataType}
+              action="reply"
+            />
+            <AnotherUpdate
+              msg="تایید"
+              td2={[value]}
+              id={value.id}
+              dataType={dataType}
+              action="approve"
+            />
           </>
         )}
       </td>
@@ -158,8 +189,8 @@ export default function ProTable({ pro: pros = [], td = [] }) {
       <tbody>
         {pros.map((value, index) => (
           <tr key={index} className="proTableTr">
-            {renderCell(value, index)}
-            {renderActions(value, index)}
+            {renderCell(value)}
+            {renderActions(value)}
           </tr>
         ))}
       </tbody>

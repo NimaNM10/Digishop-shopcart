@@ -6,6 +6,7 @@ import ApiInserting from "./updateData";
 const UpdateModal = (props) => {
   const { isUpdateModalOpen, closeDetailsModal, updateContent } =
     useContext(ModalContext);
+  console.log("UpdateModal props:", props);
 
   // Use a single state object for all input fields
   const [formData, setFormData] = useState({
