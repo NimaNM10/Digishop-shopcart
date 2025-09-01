@@ -1,17 +1,34 @@
-import React, { useContext, createContext } from "react";
+import React, { useState, useContext, createContext } from "react";
 import "./App.css";
 import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import Header from "./components/Header";
-import List from "./components/list";
+import Product from "./components/Product";
+import Toast from "./components/toast";
+import Sidebar from "./components/sidebar";
+import productContext from "./context/productContext";
 
 function App() {
+  const [isToastOn, setToastOn] = useState(false);
+  const [isModalOn, setModalOn] = useState(false);
+  const [cartItem, setCartItem] = useState([]);
+
   return (
     <div className="app">
-      <Header></Header>
-      <List></List>
-      {/* <BrowserRouter>
-
-      </BrowserRouter> */}
+      <productContext.Provider
+        value={{
+          isToastOn,
+          setToastOn,
+          isModalOn,
+          setModalOn,
+          cartItem,
+          setCartItem,
+        }}
+      >
+        <Header />
+        <Product />
+        <Sidebar />
+        <Toast />
+      </productContext.Provider>
     </div>
   );
 }

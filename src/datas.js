@@ -1,64 +1,73 @@
-const foods = [
+const pros = [
   {
-    id: 1,
-    categories: "Coffee",
-    name: "Espresso",
-    price: 2.5,
+    title: "Laptops",
+    infos: [
+      {
+        id: 1,
+        name: "MacBook Pro 16-inch",
+        brand: "Apple",
+        price: 2499.99,
+      },
+      {
+        id: 2,
+        name: "Dell XPS 15",
+        brand: "Dell",
+        price: 1999.99,
+      },
+      {
+        id: 7,
+        name: "HP Spectre x360",
+        brand: "HP",
+        price: 1499.99,
+      },
+    ],
   },
   {
-    id: 2,
-    categories: "Coffee",
-    name: "Cappuccino",
-    price: 3.5,
+    title: "Phones",
+    infos: [
+      {
+        id: 3,
+        name: "iPhone 15 Pro",
+        brand: "Apple",
+        price: 999.99,
+      },
+      {
+        id: 4,
+        name: "Samsung Galaxy S23 Ultra",
+        brand: "Samsung",
+        price: 1199.99,
+      },
+      {
+        id: 8,
+        name: "Google Pixel 8 Pro",
+        brand: "Google",
+        price: 899.99,
+      },
+    ],
   },
   {
-    id: 3,
-    categories: "Coffee",
-    name: "Latte",
-    price: 4.0,
-  },
-  {
-    id: 4,
-    categories: "cookie",
-    name: "Croissant",
-    price: 2.0,
-  },
-  {
-    id: 5,
-    categories: "cookie",
-    name: "Tiramisu",
-    price: 5.0,
-  },
-  {
-    id: 6,
-    categories: "Sandwich",
-    name: "Panini",
-    price: 6.5,
-  },
-  {
-    id: 7,
-    categories: "Sandwich",
-    name: "Caprese Sandwich",
-    price: 7.0,
-  },
-  {
-    id: 8,
-    categories: "Dessert",
-    name: "Cannoli",
-    price: 4.5,
-  },
-  {
-    id: 9,
-    categories: "Dessert",
-    name: "Panna Cotta",
-    price: 5.5,
-  },
-  {
-    id: 10,
-    categories: "Beverage",
-    name: "Sparkling Water",
-    price: 1.5,
+    title: "AirPods",
+    infos: [
+      {
+        id: 5,
+        name: "AirPods Pro 2nd Generation",
+        brand: "Apple",
+        price: 249.99,
+      },
+      {
+        id: 6,
+        name: "Samsung Galaxy Buds2 Pro",
+        brand: "Samsung",
+        price: 229.99,
+      },
+      {
+        id: 9,
+        name: "Sony WF-1000XM5",
+        brand: "Sony",
+        price: 299.99,
+      },
+    ],
   },
 ];
 
-export {foods};
+export default pros;
