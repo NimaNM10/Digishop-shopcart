@@ -1,64 +1,25 @@
-import React, { useContext } from "react";
-import productContext from "../context/productContext";
+import React from "react";
 
-export default function Categories(props) {
-  const { cartItem, setCartItem } = useContext(productContext);
-  const { toastOn, setToastOn } = useContext(productContext);
+export default function categories(prop) {
+  const list = prop.data;
+  console.log(list);
+  console.log(prop);
 
-  const cartCreator = (item) => {
-    const isExist = cartItem.some((value) => value.name === item.name);
-
-    if (!isExist) {
-      // If the item doesn't exist in the cart, add it
-      const newItem = {
-        id: cartItem.length + 1,
-        title: item.title,
-        name: item.name,
-        price: item.price,
-        count: 1,
-      };
-      setCartItem((prev) => [...prev, newItem]);
-    } else {
-      // If the item exists, increment its count
-      const updatedCart = cartItem.map((bag) =>
-        bag.name === item.name ? { ...bag, count: bag.count + 1 } : bag
-      );
-      setCartItem(updatedCart);
-    }
-  };
+  const id = prop;
+  console.log(prop.prop);
+  console.log(prop.cate);
+  console.log(prop.data);
 
   return (
-    <div className="cartContainer  px-5">
+    <div className="cartContainer">
       <hr />
-      {props.infos.map((item) => (
-        <div key={item.id} className="card p-3 mb-3 mx-3 w-25 d-inline-block shadow">
-          <img
-            src={item.image || "/item.jpg"}
-            alt={item.name}
-            className="card-img"
-          />
-          <p className="card-title">{item.name}</p>
-          <span className="btn btn-dark px-4">{item.price}$</span>
+      {prop.data.map((title) => (
+        <div className="cart">
+          <img id="item" src="/item.jpg" alt="" />
+          {title.name}
           <br />
           <br />
-          <button
-            className="btn btn-danger px-5"
-            onClick={() => {
-              setCartItem((prev) => [...prev]); // Ensure state updates correctly
-              cartCreator(item);
-              setToastOn(true);
-            }}
-          >
-            Add To Cart
-          </button>
-          <br />
-          <br />
-          <button className="btn btn-light px-4 border border-2 border-dark">
-            More Information
-          </button>
-          <br />
-          <br />
-          <span className="btn btn-dark">Stock: {item.id}</span>
+          {title.price} $
         </div>
       ))}
     </div>
